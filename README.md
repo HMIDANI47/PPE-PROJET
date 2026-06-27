@@ -1,8 +1,7 @@
 # Plateforme XLOGO — IA Générative & Pédagogie Différenciée
 
 > Projet Personnel Encadré (PPE) — CRMEF Tanger-Tétouan-Al Hoceïma — 2024/2025  
-> Enseignante stagiaire : **Hasnae**  
-> Encadrant : **M. Anouar Lechhab**
+
 
 ---
 
