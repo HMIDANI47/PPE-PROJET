@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XLOGO</title>
+  <meta name="description" content="Plateforme éducative XLOGO pour 2ème AC et 3ème AC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="mesh"></div>
+  <div id="toast" class="toast-zone"></div>
+
+  <header class="topbar">
+    <button class="brand" id="homeBtn" type="button" aria-label="Accueil">
+      <span class="brand-icon"><i class="fa-solid fa-draw-polygon"></i></span>
+      <span>
+        <strong>XLOGO</strong>
+        <small>2AC / 3AC</small>
+      </span>
+    </button>
+    <nav class="main-nav" aria-label="Menu principal">
+      <button data-go="home" class="nav-link active">Accueil</button>
+      <button data-go="student" class="nav-link">Élève</button>
+      <button data-go="passport" class="nav-link">Passeport IA</button>
+      <button data-go="teacher" class="nav-link">Enseignant</button>
+      <button data-go="progress" class="nav-link">Progression</button>
+    </nav>
+    <div class="top-actions">
+      <span id="studentBadge" class="session-badge hidden"></span>
+      <button id="themeToggle" class="icon-btn" type="button" title="Mode sombre / clair"><i class="fa-solid fa-moon"></i></button>
+      <button id="logoutBtn" class="ghost danger hidden" type="button"><i class="fa-solid fa-right-from-bracket"></i> Sortir</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section id="view-home" class="view active">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><i class="fa-solid fa-circle-check"></i> Plateforme moderne avec Gemini API côté backend</p>
+          <h1>Apprendre XLOGO avec la tortue, le code et la correction intelligente.</h1>
+          <p class="lead">Une plateforme complète pour les élèves de 2ème AC et 3ème AC : éditeur XLOGO, canvas, progression, badges, exercices IA et tableau de bord enseignant.</p>
+          <div class="hero-actions">
+            <button class="primary" data-go="student"><i class="fa-solid fa-user-graduate"></i> Entrer comme élève</button>
+            <button class="secondary" data-go="teacher"><i class="fa-solid fa-chalkboard-user"></i> Entrer comme enseignant</button>
+          </div>
+          <div class="feature-row">
+            <article><i class="fa-solid fa-code"></i><strong>Éditeur</strong><span>Commandes XLOGO validées</span></article>
+            <article><i class="fa-solid fa-robot"></i><strong>Gemini</strong><span>Indice, exercice, correction</span></article>
+            <article><i class="fa-solid fa-chart-line"></i><strong>Suivi</strong><span>Scores, badges, historique</span></article>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="mini-window">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <pre>COULEURCRAYON bleu
+REPETE 4 [
+  AVANCE 90
+  DROITE 90
+]</pre>
+          </div>
+          <canvas id="homeCanvas" width="480" height="300" aria-label="Aperçu XLOGO"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-student" class="view">
+      <div id="studentLogin" class="auth-card wide">
+        <div>
+          <p class="eyebrow"><i class="fa-solid fa-user-graduate"></i> Espace élève</p>
+          <h2>Connexion élève</h2>
+          <p class="muted">Entre ton nom, ta classe et ton niveau. Seuls les niveaux 2AC et 3AC sont disponibles.</p>
+        </div>
+        <form id="studentForm" class="form-grid">
+          <label>Nom complet<input id="studentName" required maxlength="70" placeholder="Ex : Sara Amrani"></label>
+          <label>Classe<input id="studentClass" required maxlength="40" placeholder="Ex : 2AC-1"></label>
+          <label>Niveau
+            <select id="studentLevel" required>
+              <option value="2AC">2ème AC</option>
+              <option value="3AC">3ème AC</option>
+            </select>
+          </label>
+          <button class="primary" type="submit"><i class="fa-solid fa-play"></i> Commencer</button>
+        </form>
+      </div>
+
+      <div id="studentWorkspace" class="workspace hidden">
+        <div class="workspace-head">
+          <div>
+            <p class="eyebrow"><i class="fa-solid fa-pencil"></i> Atelier XLOGO</p>
+            <h2 id="exerciseTitle">Exercice</h2>
+            <p id="exerciseDescription" class="muted"></p>
+          </div>
+          <div class="score-cards compact">
+            <div><strong id="scoreAverage">0</strong><span>Moyenne</span></div>
+            <div><strong id="scoreCount">0</strong><span>Exercices</span></div>
+            <div><strong id="badgeCount">0</strong><span>Badges</span></div>
+          </div>
+        </div>
+
+        <div class="learning-grid">
+          <aside class="panel lesson-panel">
+            <div class="panel-title"><i class="fa-solid fa-list-check"></i> Consigne</div>
+            <div class="level-line"><span id="currentLevelPill" class="pill">2AC</span><span id="exerciseSource" class="tiny"></span></div>
+            <p id="hintBox" class="hint hidden"></p>
+            <div class="button-grid">
+              <button id="newExerciseBtn" class="secondary"><i class="fa-solid fa-wand-magic-sparkles"></i> Nouvel exercice IA</button>
+              <button id="hintBtn" class="ghost"><i class="fa-solid fa-lightbulb"></i> Indice</button>
+              <button id="solutionBtn" class="ghost warning"><i class="fa-solid fa-eye"></i> Solution</button>
+              <button id="copySolutionBtn" class="ghost"><i class="fa-solid fa-copy"></i> Copier solution</button>
+            </div>
+            <hr>
+            <h3>Commandes rapides</h3>
+            <div id="commandChips" class="chip-zone"></div>
+            <h3>Exemples</h3>
+            <div id="quickExamples" class="examples"></div>
+          </aside>
+
+          <section class="panel code-panel">
+            <div class="panel-title split"><span><i class="fa-solid fa-terminal"></i> Éditeur</span><span id="autosaveState" class="tiny">Sauvegarde auto prête</span></div>
+            <textarea id="codeEditor" spellcheck="false" placeholder="Écris ton code ici..."></textarea>
+            <div class="toolbar">
+              <button id="runBtn" class="primary"><i class="fa-solid fa-play"></i> Exécuter</button>
+              <button id="evaluateBtn" class="secondary"><i class="fa-solid fa-robot"></i> Correction IA</button>
+              <button id="resetCanvasBtn" class="ghost"><i class="fa-solid fa-rotate-left"></i> Réinitialiser canvas</button>
+              <button id="exportPngBtn" class="ghost"><i class="fa-solid fa-download"></i> Export PNG</button>
+            </div>
+            <div class="canvas-box">
+              <canvas id="turtleCanvas" width="620" height="420"></canvas>
+            </div>
+            <div class="console" id="consoleLog"></div>
+          </section>
+        </div>
+
+        <div id="feedback" class="feedback hidden"></div>
+      </div>
+    </section>
+
+    <section id="view-progress" class="view">
+      <div class="workspace-head">
+        <div>
+          <p class="eyebrow"><i class="fa-solid fa-chart-simple"></i> Progression personnelle</p>
+          <h2 id="progressTitle">Aucun élève connecté</h2>
+          <p id="progressSubtitle" class="muted">Connecte-toi comme élève pour afficher ton historique.</p>
+        </div>
+      </div>
+      <div class="score-cards" id="progressStats"></div>
+      <div class="two-cols">
+        <section class="panel">
+          <div class="panel-title"><i class="fa-solid fa-award"></i> Badges</div>
+          <div id="badges" class="badges"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-title"><i class="fa-solid fa-clock-rotate-left"></i> Historique</div>
+          <div id="historyList" class="history"></div>
+        </section>
+      </div>
+    </section>
+
+
+    <section id="view-passport" class="view">
+      <!-- Locked state -->
+      <div id="passportLocked" class="auth-card wide pp-locked">
+        <div class="pp-locked-illo">
+          <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+            </defs>
+            <rect x="60" y="20" width="80" height="100" rx="14" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+            <rect x="75" y="35" width="50" height="8" rx="4" fill="#60a5fa" opacity=".7"/>
+            <rect x="75" y="50" width="38" height="6" rx="3" fill="#60a5fa" opacity=".4"/>
+            <rect x="75" y="62" width="44" height="6" rx="3" fill="#60a5fa" opacity=".4"/>
+            <rect x="75" y="74" width="32" height="6" rx="3" fill="#60a5fa" opacity=".4"/>
+            <circle cx="100" cy="105" r="14" fill="url(#lg1)"/>
+            <text x="100" y="110" text-anchor="middle" font-size="14" fill="white">🔒</text>
+            <text x="100" y="150" text-anchor="middle" font-size="13" fill="#94a3b8" font-family="Inter,sans-serif">Connecte-toi d'abord</text>
+            <text x="100" y="168" text-anchor="middle" font-size="13" fill="#94a3b8" font-family="Inter,sans-serif">comme élève</text>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow"><i class="fa-solid fa-id-card"></i> Passeport IA</p>
+          <h2>Mon Passeport de l'IA</h2>
+          <p class="muted">Le passeport est lié à ton profil élève. Connecte-toi pour débloquer tes 4 missions et sauvegarder ta progression automatiquement.</p>
+          <button class="primary" data-go="student" style="margin-top:18px"><i class="fa-solid fa-user-graduate"></i> Me connecter comme élève</button>
+        </div>
+      </div>
+
+      <!-- Passport workspace -->
+      <div id="passportWorkspace" class="workspace tab-host hidden">
+
+        <!-- Print-only header -->
+        <div class="pp-print-header print-only">
+          <div class="pp-print-logo">📘 Passeport de l'Intelligence Artificielle — Pédagogie Différenciée</div>
+          <div class="pp-print-info">
+            <span>Élève : <strong id="ppPrintName"></strong></span>
+            <span>Classe : <strong id="ppPrintClass"></strong></span>
+            <span>Niveau : <strong id="ppPrintLevel"></strong></span>
+            <span>Date : <strong id="ppPrintDate"></strong></span>
+          </div>
+        </div>
+
+        <!-- Hero header (screen only) -->
+        <div class="pp-hero no-print">
+          <div class="pp-hero-left">
+            <div class="eyebrow"><i class="fa-solid fa-id-card"></i> Mon Passeport de l'Intelligence Artificielle</div>
+            <h2 class="pp-hero-title">Apprendre <span class="pp-accent">différemment</span> avec l'IA</h2>
+            <p id="passportSubtitle" class="muted pp-hero-sub"></p>
+            <div class="pp-progress-row">
+              <div class="pp-progress-track"><div id="passportProgressBar" class="pp-progress-fill"></div></div>
+              <strong id="passportProgressLabel" class="pp-pct">0%</strong>
+            </div>
+            <div class="pp-hero-actions">
+              <span id="passportSaveState" class="tiny">Prêt à sauvegarder</span>
+              <button id="passportSaveBtn" class="ghost small" type="button"><i class="fa-solid fa-floppy-disk"></i> Sauvegarder</button>
+              <button id="passportPrintBtn" class="secondary small" type="button"><i class="fa-solid fa-file-arrow-down"></i> Télécharger PDF</button>
+            </div>
+          </div>
+          <!-- Differentiation illustration SVG -->
+          <div class="pp-hero-illo no-print">
+            <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trois élèves, trois chemins différents, un même objectif grâce à l'IA">
+              <defs>
+                <linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+                <linearGradient id="gViolet" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+                <linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+                <linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+              </defs>
+              <!-- Student circles -->
+              <circle cx="34" cy="40" r="22" fill="url(#gBlue)" opacity=".9"/>
+              <text x="34" y="46" text-anchor="middle" font-size="18">👁️</text>
+              <circle cx="34" cy="100" r="22" fill="url(#gViolet)" opacity=".9"/>
+              <text x="34" y="106" text-anchor="middle" font-size="18">✍️</text>
+              <circle cx="34" cy="160" r="22" fill="url(#gGreen)" opacity=".9"/>
+              <text x="34" y="166" text-anchor="middle" font-size="18">🖐️</text>
+              <!-- Labels -->
+              <text x="62" y="36" font-size="9" fill="#94a3b8" font-family="Inter,sans-serif">Apprenant</text>
+              <text x="62" y="47" font-size="9" fill="#60a5fa" font-family="Inter,sans-serif" font-weight="bold">Visuel</text>
+              <text x="62" y="96" font-size="9" fill="#94a3b8" font-family="Inter,sans-serif">Apprenant</text>
+              <text x="62" y="107" font-size="9" fill="#a78bfa" font-family="Inter,sans-serif" font-weight="bold">Scriptural</text>
+              <text x="62" y="156" font-size="9" fill="#94a3b8" font-family="Inter,sans-serif">Apprenant</text>
+              <text x="62" y="167" font-size="9" fill="#34d399" font-family="Inter,sans-serif" font-weight="bold">Kinesthésique</text>
+              <!-- Curved paths to AI circle -->
+              <path d="M56 40 Q130 30 154 100" stroke="url(#gBlue)" stroke-width="2.5" fill="none" stroke-dasharray="5,3" opacity=".8"/>
+              <path d="M56 100 Q130 100 154 100" stroke="url(#gViolet)" stroke-width="2.5" fill="none" stroke-dasharray="5,3" opacity=".8"/>
+              <path d="M56 160 Q130 170 154 100" stroke="url(#gGreen)" stroke-width="2.5" fill="none" stroke-dasharray="5,3" opacity=".8"/>
+              <!-- AI center circle -->
+              <circle cx="162" cy="100" r="30" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+              <text x="162" y="95" text-anchor="middle" font-size="16">🤖</text>
+              <text x="162" y="113" text-anchor="middle" font-size="8.5" fill="#60a5fa" font-family="Inter,sans-serif" font-weight="bold">IA</text>
+              <!-- Path from AI to goal -->
+              <path d="M192 100 L248 100" stroke="url(#gStar)" stroke-width="3" fill="none"/>
+              <!-- Goal star -->
+              <circle cx="272" cy="100" r="30" fill="#1c1a0a" stroke="#92400e" stroke-width="2"/>
+              <text x="272" y="95" text-anchor="middle" font-size="18">⭐</text>
+              <text x="272" y="114" text-anchor="middle" font-size="7.5" fill="#fbbf24" font-family="Inter,sans-serif" font-weight="bold">Objectif</text>
+              <text x="272" y="124" text-anchor="middle" font-size="7.5" fill="#fbbf24" font-family="Inter,sans-serif" font-weight="bold">commun</text>
+              <!-- Bottom label -->
+              <text x="160" y="190" text-anchor="middle" font-size="9" fill="#64748b" font-family="Inter,sans-serif">Même objectif, chemins différents — c'est la pédagogie différenciée</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="pp-tabs-bar no-print">
+          <button class="tab active" data-tab="pp-m1"><span class="tab-num">01</span> Mon Portrait</button>
+          <button class="tab" data-tab="pp-m2"><span class="tab-num">02</span> L'IA s'adapte</button>
+          <button class="tab" data-tab="pp-m3"><span class="tab-num">03</span> Mon Défi</button>
+          <button class="tab" data-tab="pp-m4"><span class="tab-num">04</span> Mes Règles</button>
+          <button class="tab" data-tab="pp-m5"><span class="tab-num">05</span> Mon Bilan</button>
+        </div>
+
+        <!-- ══════════════ MISSION 1 : MON PORTRAIT ══════════════ -->
+        <section id="tab-pp-m1" class="tab-pane active pp-mission pp-m1-theme">
+          <div class="pp-mission-header">
+            <div class="pp-mission-badge">01</div>
+            <div>
+              <div class="pp-mission-label">Mission 1 · 20 min</div>
+              <h3 class="pp-mission-title">Mon Portrait d'Apprenant</h3>
+              <p class="pp-mission-desc">Découvre ton profil d'apprentissage. L'IA peut s'y adapter — mais pour ça, il faut d'abord que TU te connaisses.</p>
+            </div>
+            <div class="pp-mission-icon">🎭</div>
+          </div>
+
+          <div class="pp-grid-2">
+            <!-- Feeling card -->
+            <div class="pp-card">
+              <h4 class="pp-card-title"><i class="fa-solid fa-heart-pulse"></i> Mon rapport à l'IA aujourd'hui</h4>
+              <p class="pp-hint-small">Coche l'emoji qui te correspond le mieux :</p>
+              <div class="pp-emoji-row">
+                <label class="pp-emoji-choice"><input type="radio" name="pf-feeling" data-pf="m1.feeling" data-pf-value="curious"><span class="pp-emoji-btn">🤩</span><small>Curieux(se)</small></label>
+                <label class="pp-emoji-choice"><input type="radio" name="pf-feeling" data-pf="m1.feeling" data-pf-value="neutral"><span class="pp-emoji-btn">😐</span><small>Neutre</small></label>
+                <label class="pp-emoji-choice"><input type="radio" name="pf-feeling" data-pf="m1.feeling" data-pf-value="worried"><span class="pp-emoji-btn">😰</span><small>Inquiet(e)</small></label>
+                <label class="pp-emoji-choice"><input type="radio" name="pf-feeling" data-pf="m1.feeling" data-pf-value="skeptic"><span class="pp-emoji-btn">🤨</span><small>Sceptique</small></label>
+              </div>
+            </div>
+
+            <!-- Learning style -->
+            <div class="pp-card">
+              <h4 class="pp-card-title"><i class="fa-solid fa-brain"></i> Mon style d'apprentissage</h4>
+              <p class="pp-hint-small">Comment retiens-tu le mieux les choses ?</p>
+              <div class="pp-style-grid">
+                <label class="pp-style-card pp-style-blue"><input type="radio" name="pf-style" data-pf="m1.style" data-pf-value="visuel"><span class="pp-style-icon">👁️</span><strong>Visuel(le)</strong><small>Je comprends avec des images, schémas, vidéos</small></label>
+                <label class="pp-style-card pp-style-violet"><input type="radio" name="pf-style" data-pf="m1.style" data-pf-value="scriptural"><span class="pp-style-icon">✍️</span><strong>Scriptural(e)</strong><small>Je comprends en lisant et en écrivant</small></label>
+                <label class="pp-style-card pp-style-green"><input type="radio" name="pf-style" data-pf="m1.style" data-pf-value="kinesth"><span class="pp-style-icon">🖐️</span><strong>Kinesthésique</strong><small>Je comprends en faisant et en manipulant</small></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="pp-grid-2">
+            <div class="pp-card">
+              <h4 class="pp-card-title"><i class="fa-solid fa-lightbulb"></i> Ce que je sais déjà sur l'IA générative</h4>
+              <p class="pp-hint-small">Exemples : ChatGPT, Gemini, Mistral, DALL-E, Copilot...</p>
+              <textarea rows="3" data-pf="m1.dejasSait" placeholder="Écris tout ce qui te vient à l'esprit — il n'y a pas de mauvaise réponse !"></textarea>
+            </div>
+            <div class="pp-card">
+              <h4 class="pp-card-title"><i class="fa-solid fa-crosshairs"></i> Ce que je veux apprendre</h4>
+              <p class="pp-hint-small">Qu'est-ce que tu espères comprendre ou savoir faire grâce à ce passeport ?</p>
+              <textarea rows="3" data-pf="m1.veutApprendre" placeholder="Mon objectif personnel pour ce passeport..."></textarea>
+            </div>
+          </div>
+
+          <div class="pp-card pp-card-accent">
+            <p class="pp-insight"><span class="pp-insight-icon">💡</span> <strong>Pourquoi mon style d'apprentissage change tout ?</strong> L'IA générative peut expliquer la même chose de dizaines de façons différentes : avec un schéma, une histoire, un exercice pratique, un exemple du foot ou de la musique... Tu peux lui demander de s'adapter à TOI. C'est exactement ça, la pédagogie différenciée — et tu en es l'acteur principal.</p>
+          </div>
+        </section>
+
+        <!-- ══════════════ MISSION 2 : L'IA S'ADAPTE ══════════════ -->
+        <section id="tab-pp-m2" class="tab-pane pp-mission pp-m2-theme">
+          <div class="pp-mission-header">
+            <div class="pp-mission-badge">02</div>
+            <div>
+              <div class="pp-mission-label">Mission 2 · 40 min · Activité clé</div>
+              <h3 class="pp-mission-title">L'IA peut-elle s'adapter à MON style ?</h3>
+              <p class="pp-mission-desc">Expérience : tu poses la même question de 3 façons différentes et tu observes comment l'IA s'adapte. C'est le cœur de la différenciation pédagogique.</p>
+            </div>
+            <div class="pp-mission-icon">🧠</div>
+          </div>
+
+          <!-- Experiment setup -->
+          <div class="pp-card">
+            <h4 class="pp-card-title"><i class="fa-solid fa-flask"></i> Étape 1 — Choisis un concept XLOGO à comprendre</h4>
+            <div class="pp-concept-chips">
+              <label class="pp-chip-check"><input type="radio" name="pf-concept" data-pf="m2.concept" data-pf-value="REPETE"><code>REPETE</code></label>
+              <label class="pp-chip-check"><input type="radio" name="pf-concept" data-pf="m2.concept" data-pf-value="AVANCE"><code>AVANCE / RECULE</code></label>
+              <label class="pp-chip-check"><input type="radio" name="pf-concept" data-pf="m2.concept" data-pf-value="DROITE_GAUCHE"><code>DROITE / GAUCHE</code></label>
+              <label class="pp-chip-check"><input type="radio" name="pf-concept" data-pf="m2.concept" data-pf-value="COULEUR"><code>COULEURCRAYON</code></label>
+              <label class="pp-chip-check"><input type="radio" name="pf-concept" data-pf="m2.concept" data-pf-value="autre" style="flex:1"><input type="text" data-pf="m2.conceptAutre" placeholder="Autre concept..."></label>
+            </div>
+          </div>
+
+          <div class="pp-card">
+            <h4 class="pp-card-title"><i class="fa-solid fa-comments"></i> Étape 2 — Pose ta question à l'IA de 3 façons différentes</h4>
+            <p class="pp-hint-small">Va sur une IA (Gemini, Mistral, ou la plateforme XLOGO) et teste ces 3 façons de demander. Note les réponses ci-dessous.</p>
+            <div class="pp-experiment-grid">
+              <div class="pp-exp-card pp-exp-blue">
+                <div class="pp-exp-header"><span class="pp-exp-num">A</span> <strong>Style Visuel</strong> <span class="pp-exp-emoji">👁️</span></div>
+                <p class="pp-hint-small">Exemple de prompt : <em>"Explique-moi [concept] avec un schéma ou une image mentale"</em></p>
+                <label>Mon prompt exact<input data-pf="m2.expA.prompt" placeholder='Ex : "Explique REPETE comme si tu me dessinais..."'></label>
+                <label style="margin-top:10px">Résumé de la réponse de l'IA<textarea rows="3" data-pf="m2.expA.reponse"></textarea></label>
+              </div>
+              <div class="pp-exp-card pp-exp-violet">
+                <div class="pp-exp-header"><span class="pp-exp-num">B</span> <strong>Style Scriptural</strong> <span class="pp-exp-emoji">✍️</span></div>
+                <p class="pp-hint-small">Exemple de prompt : <em>"Explique-moi [concept] étape par étape en texte simple"</em></p>
+                <label>Mon prompt exact<input data-pf="m2.expB.prompt" placeholder='Ex : "Donne-moi une définition claire de REPETE..."'></label>
+                <label style="margin-top:10px">Résumé de la réponse de l'IA<textarea rows="3" data-pf="m2.expB.reponse"></textarea></label>
+              </div>
+              <div class="pp-exp-card pp-exp-green">
+                <div class="pp-exp-header"><span class="pp-exp-num">C</span> <strong>Style Kinesthésique</strong> <span class="pp-exp-emoji">🖐️</span></div>
+                <p class="pp-hint-small">Exemple de prompt : <em>"Donne-moi un exercice pratique pour comprendre [concept] en faisant"</em></p>
+                <label>Mon prompt exact<input data-pf="m2.expC.prompt" placeholder='Ex : "Donne-moi un mini-défi XLOGO pour pratiquer REPETE..."'></label>
+                <label style="margin-top:10px">Résumé de la réponse de l'IA<textarea rows="3" data-pf="m2.expC.reponse"></textarea></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="pp-grid-2">
+            <div class="pp-card">
+              <h4 class="pp-card-title"><i class="fa-solid fa-magnifying-glass"></i> Étape 3 — Mes observations</h4>
+              <label>Quelle explication m'a le mieux aidé(e) et pourquoi ?<textarea rows="3" data-pf="m2.meilleure"></textarea></label>
+              <label style="margin-top:10px">Est-ce que l'IA a vraiment répondu différemment à chaque prompt ?<div class="pp-emoji-row compact">
+                <label class="pp-emoji-choice"><input type="radio" name="pf-adapted" data-pf="m2.adapted" data-pf-value="oui"><span class="pp-emoji-btn sm">✅</span><small>Oui!</small></label>
+                <label class="pp-emoji-choice"><input type="radio" name="pf-adapted" data-pf="m2.adapted" data-pf-value="unpeu"><span class="pp-emoji-btn sm">🤔</span><small>Un peu</small></label>
+                <label class="pp-emoji-choice"><input type="radio" name="pf-adapted" data-pf="m2.adapted" data-pf-value="non"><span class="pp-emoji-btn sm">❌</span><small>Pas vraiment</small></label>
+              </div></label>
+            </div>
+            <div class="pp-card pp-card-accent">
+              <h4 class="pp-card-title"><i class="fa-solid fa-key"></i> Ce que je retiens sur l'IA et mon apprentissage</h4>
+              <textarea rows="6" data-pf="m2.retiens" placeholder="Ma grande découverte de cette activité..."></textarea>
+            </div>
+          </div>
+
+          <div class="pp-card pp-card-dark">
+            <p class="pp-insight"><span class="pp-insight-icon">🔑</span> <strong>Le Prompt Engineering, c'est l'art de bien parler à l'IA.</strong> Plus ton prompt est précis ("explique-moi comme à un collégien", "avec un exemple de sport", "en 3 étapes simples"), plus la réponse de l'IA sera adaptée à TON besoin. C'est une compétence du 21ème siècle — et tu viens de l'expérimenter !</p>
+          </div>
+        </section>
+
+        <!-- ══════════════ MISSION 3 : MON DÉFI CRÉATIF ══════════════ -->
+        <section id="tab-pp-m3" class="tab-pane pp-mission pp-m3-theme">
+          <div class="pp-mission-header">
+            <div class="pp-mission-badge">03</div>
+            <div>
+              <div class="pp-mission-label">Mission 3 · 35 min</div>
+              <h3 class="pp-mission-title">Mon Défi Créatif avec l'IA</h3>
+              <p class="pp-mission-desc">Choisis TON niveau. L'objectif est le même pour tous, mais le chemin s'adapte à toi. C'est ça, la différenciation !</p>
+            </div>
+            <div class="pp-mission-icon">🚀</div>
+          </div>
+
+          <!-- Level selection -->
+          <div class="pp-level-intro">
+            <p class="muted" style="text-align:center;margin-bottom:16px">Quel explorateur es-tu aujourd'hui ? Choisis honnêtement — il n'y a pas de bonne ou mauvaise réponse.</p>
+            <div class="pp-level-grid">
+              <label class="pp-level-card pp-level-1">
+                <input type="radio" name="pf-level" data-pf="m3.level" data-pf-value="explorer" style="display:none">
+                <div class="pp-level-badge">⭐</div>
+                <strong>Explorateur</strong>
+                <p>J'utilise l'IA pour mieux comprendre un concept que je trouve difficile sur XLOGO</p>
+                <ul class="pp-level-tasks">
+                  <li>Demande à l'IA d'expliquer un concept XLOGO à ta façon</li>
+                  <li>Teste le code dans la plateforme</li>
+                  <li>Note ce que tu as compris</li>
+                </ul>
+                <div class="pp-level-select-indicator">Cliquer pour choisir</div>
+              </label>
+              <label class="pp-level-card pp-level-2">
+                <input type="radio" name="pf-level" data-pf="m3.level" data-pf-value="createur" style="display:none">
+                <div class="pp-level-badge">⭐⭐</div>
+                <strong>Créateur</strong>
+                <p>Je collabore avec l'IA pour créer une figure XLOGO originale que je n'aurais pas faite seul(e)</p>
+                <ul class="pp-level-tasks">
+                  <li>Décris à l'IA ce que tu veux dessiner</li>
+                  <li>Teste et améliore le code ensemble</li>
+                  <li>Présente ta création finale</li>
+                </ul>
+                <div class="pp-level-select-indicator">Cliquer pour choisir</div>
+              </label>
+              <label class="pp-level-card pp-level-3">
+                <input type="radio" name="pf-level" data-pf="m3.level" data-pf-value="innovateur" style="display:none">
+                <div class="pp-level-badge">⭐⭐⭐</div>
+                <strong>Innovateur</strong>
+                <p>J'utilise l'IA pour créer quelque chose ET pour préparer une courte explication pour enseigner à un(e) camarade</p>
+                <ul class="pp-level-tasks">
+                  <li>Crée une figure XLOGO avec l'IA</li>
+                  <li>Demande à l'IA de t'aider à créer un "mini-tutoriel" pour la classe</li>
+                  <li>Prépare ton explication (2 min)</li>
+                </ul>
+                <div class="pp-level-select-indicator">Cliquer pour choisir</div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Project documentation -->
+          <div class="pp-grid-2">
+            <div class="pp-card">
+              <h4 class="pp-card-title"><i class="fa-solid fa-pencil"></i> Mon projet</h4>
+              <label>Ce que je veux créer / apprendre<textarea rows="2" data-pf="m3.projet"></textarea></label>
+              <label style="margin-top:10px">Les prompts que j'ai utilisés avec l'IA (les plus importants)<textarea rows="3" data-pf="m3.prompts" placeholder="Ex : &#10;- Crée un code XLOGO pour dessiner une étoile&#10;- Explique-moi pourquoi 360/5 = 72 degrés..."></textarea></label>
+            </div>
+            <div class="pp-card">
+              <h4 class="pp-card-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Ce que l'IA a fait vs ce que J'ai fait</h4>
+              <label>🤖 L'IA m'a aidé(e) à...<textarea rows="3" data-pf="m3.aideIA"></textarea></label>
+              <label style="margin-top:10px">💪 Moi, j'ai décidé / créé / corrigé...<textarea rows="3" data-pf="m3.moiFait"></textarea></label>
+            </div>
+          </div>
+
+          <div class="pp-card">
+            <h4 class="pp-card-title"><i class="fa-solid fa-image"></i> Ma création (décris-la ou colle ton code XLOGO)</h4>
+            <textarea rows="5" data-pf="m3.creation" placeholder="Colle ici ton code XLOGO, décris ton dessin, ou explique ce que tu as réalisé...&#10;&#10;Ex : REPETE 5 [AVANCE 100 DROITE 144]"></textarea>
+          </div>
+
+          <div class="pp-card pp-card-dark">
+            <p class="pp-insight"><span class="pp-insight-icon">⚡</span> <strong>L'IA est un assistant, pas un remplaçant.</strong> La vraie intelligence, c'est toi qui poses les bonnes questions, qui choisis ce qui est pertinent, qui décides de ce qu'on garde. L'IA fait le brouillon — toi tu fais le chef-d'œuvre.</p>
+          </div>
+        </section>
+
+        <!-- ══════════════ MISSION 4 : MES RÈGLES ══════════════ -->
+        <section id="tab-pp-m4" class="tab-pane pp-mission pp-m4-theme">
+          <div class="pp-mission-header">
+            <div class="pp-mission-badge">04</div>
+            <div>
+              <div class="pp-mission-label">Mission 4 · 15 min</div>
+              <h3 class="pp-mission-title">Mes 3 Engagements</h3>
+              <p class="pp-mission-desc">3 règles simples et non négociables pour utiliser l'IA de façon responsable et honnête.</p>
+            </div>
+            <div class="pp-mission-icon">🛡️</div>
+          </div>
+
+          <div class="pp-rules-grid">
+            <div class="pp-rule-card pp-rule-blue">
+              <div class="pp-rule-icon">🔍</div>
+              <h4>Je vérifie</h4>
+              <p>Je ne fais jamais confiance à 100% à l'IA. Je vérifie toujours les informations avec d'autres sources (enseignant, livre, site fiable). L'IA peut se tromper ou inventer des faits !</p>
+              <div class="pp-rule-footer">
+                <label class="pp-check-inline"><input type="checkbox" data-pf="m4.engage.verifie"> Je m'engage à toujours vérifier</label>
+              </div>
+            </div>
+            <div class="pp-rule-card pp-rule-violet">
+              <div class="pp-rule-icon">🔒</div>
+              <h4>Je protège</h4>
+              <p>Je ne partage jamais mes données personnelles avec l'IA : mon nom complet, mon adresse, mes photos, mes mots de passe. L'IA n'a pas besoin de me connaître pour m'aider !</p>
+              <div class="pp-rule-footer">
+                <label class="pp-check-inline"><input type="checkbox" data-pf="m4.engage.protege"> Je m'engage à protéger mes données</label>
+              </div>
+            </div>
+            <div class="pp-rule-card pp-rule-green">
+              <div class="pp-rule-icon">✏️</div>
+              <h4>Je cite et j'assume</h4>
+              <p>Quand j'utilise l'IA pour un travail scolaire, je le mentionne. L'IA m'aide à penser, pas à penser à ma place. Mon travail reste le mien — et ma signature, c'est mon cerveau !</p>
+              <div class="pp-rule-footer">
+                <label class="pp-check-inline"><input type="checkbox" data-pf="m4.engage.cite"> Je m'engage à citer et à assumer</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="pp-card">
+            <h4 class="pp-card-title"><i class="fa-solid fa-pen-nib"></i> Mon engagement personnel</h4>
+            <div class="pp-engagement-block">
+              <p>En signant ci-dessous, je m'engage à utiliser l'IA de façon responsable, honnête et bienveillante cette année scolaire.</p>
+              <div class="pp-grid-2">
+                <label>Signature (tape ton prénom)<input data-pf="m4.signature" placeholder="Mon prénom..."></label>
+                <label>Date<input type="date" data-pf="m4.date"></label>
+              </div>
+              <label style="margin-top:14px">Une chose que je veux faire différemment dans mon usage de l'IA
+                <textarea rows="2" data-pf="m4.engagement" placeholder="A partir d'aujourd'hui, je vais..."></textarea>
+              </label>
+            </div>
+          </div>
+
+          <!-- Reliability visual -->
+          <div class="pp-card pp-card-accent">
+            <p class="pp-insight"><span class="pp-insight-icon">⚠️</span> <strong>L'hallucination de l'IA :</strong> une IA peut inventer des informations complètement fausses en les présentant avec une confiance totale. Exemple réel : des avocats ont perdu des procès en citant des jugements inventés par l'IA. Toujours vérifier avec des sources fiables. Toujours.</p>
+          </div>
+        </section>
+
+        <!-- ══════════════ MISSION 5 : MON BILAN ══════════════ -->
+        <section id="tab-pp-m5" class="tab-pane pp-mission pp-m5-theme">
+          <div class="pp-mission-header">
+            <div class="pp-mission-badge">05</div>
+            <div>
+              <div class="pp-mission-label">Mission 5 · 10 min</div>
+              <h3 class="pp-mission-title">Mon Bilan Personnel</h3>
+              <p class="pp-mission-desc">Regarde le chemin parcouru. Qu'est-ce que tu sais maintenant que tu ne savais pas avant ?</p>
+            </div>
+            <div class="pp-mission-icon">⭐</div>
+          </div>
+
+          <div class="pp-grid-2">
+            <div class="pp-card">
+              <h4 class="pp-card-title"><i class="fa-solid fa-star"></i> Mon auto-évaluation (entoure ton étoile)</h4>
+              <div class="pp-stars-grid">
+                <label class="pp-star-choice"><input type="radio" name="pf-global" data-pf="m5.global" data-pf-value="1">⭐<small>Je débute, j'ai encore beaucoup à apprendre</small></label>
+                <label class="pp-star-choice"><input type="radio" name="pf-global" data-pf="m5.global" data-pf-value="2">⭐⭐<small>Je comprends les bases mais j'ai des questions</small></label>
+                <label class="pp-star-choice"><input type="radio" name="pf-global" data-pf="m5.global" data-pf-value="3">⭐⭐⭐<small>Je me sens à l'aise avec les concepts vus</small></label>
+                <label class="pp-star-choice"><input type="radio" name="pf-global" data-pf="m5.global" data-pf-value="4">⭐⭐⭐⭐<small>Je peux expliquer à quelqu'un d'autre</small></label>
+              </div>
+            </div>
+
+            <div class="pp-card">
+              <h4 class="pp-card-title"><i class="fa-solid fa-comment-dots"></i> Ma découverte en 1 phrase</h4>
+              <textarea rows="3" data-pf="m5.decouverte" placeholder="La chose la plus importante que j'ai apprise sur l'IA générative..."></textarea>
+              <label style="margin-top:12px">Mon prochain défi avec l'IA
+                <textarea rows="2" data-pf="m5.prochainDefi" placeholder="La prochaine fois que j'utilise l'IA, je vais essayer de..."></textarea>
+              </label>
+            </div>
+          </div>
+
+          <!-- Teacher evaluation space - visible on screen and in print -->
+          <div class="pp-card pp-teacher-eval">
+            <h4 class="pp-card-title"><i class="fa-solid fa-chalkboard-user"></i> Appréciation de l'enseignant(e) <span class="pp-teacher-tag">Réservé à l'enseignant(e)</span></h4>
+            <div class="pp-grid-2">
+              <label>Commentaire<textarea rows="3" data-pf="m5.teacherComment" placeholder="Appréciation sur le travail et la progression de l'élève..."></textarea></label>
+              <div>
+                <label>Note / Appréciation<input data-pf="m5.teacherNote" placeholder="TB / B / AB / ..."></label>
+                <label style="margin-top:10px">Signature enseignant<input data-pf="m5.teacherSign"></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="pp-card pp-card-dark pp-finish-card">
+            <div class="pp-finish-content">
+              <div class="pp-finish-emoji">🎉</div>
+              <div>
+                <h4>Félicitations !</h4>
+                <p>Tu viens de compléter ton Passeport de l'IA. Tu connais maintenant comment l'IA générative peut s'adapter à ton style d'apprentissage, comment l'utiliser de façon responsable, et comment collaborer avec elle sans jamais perdre ton rôle de créateur.</p>
+                <p>L'IA évolue vite — mais ton esprit critique, lui, reste ton super-pouvoir.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /passportWorkspace -->
+    </section>
+
+
+    <section id="view-teacher" class="view">
+      <div id="teacherLogin" class="auth-card">
+        <p class="eyebrow"><i class="fa-solid fa-chalkboard-user"></i> Espace enseignant</p>
+        <h2>Connexion enseignant</h2>
+        <p class="muted">Le mot de passe est configuré dans <code>.env</code> avec <code>TEACHER_PASSWORD</code>.</p>
+        <form id="teacherForm" class="stack">
+          <label>Mot de passe<input id="teacherPassword" type="password" required placeholder="Mot de passe enseignant"></label>
+          <button class="primary" type="submit"><i class="fa-solid fa-lock-open"></i> Connexion</button>
+        </form>
+      </div>
+
+      <div id="teacherDashboard" class="teacher-layout tab-host hidden">
+        <div class="workspace-head">
+          <div>
+            <p class="eyebrow"><i class="fa-solid fa-gauge-high"></i> Dashboard enseignant</p>
+            <h2>Suivi XLOGO</h2>
+            <p class="muted">Classes, élèves, exercices, corrections et export CSV.</p>
+          </div>
+          <div class="teacher-actions">
+            <button id="refreshTeacherBtn" class="secondary"><i class="fa-solid fa-arrows-rotate"></i> Actualiser</button>
+            <a class="ghost" id="csvLink" href="/api/export/csv"><i class="fa-solid fa-file-csv"></i> CSV</a>
+          </div>
+        </div>
+
+        <div class="score-cards" id="teacherStats"></div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="students">Élèves</button>
+          <button class="tab" data-tab="classes">Classes</button>
+          <button class="tab" data-tab="exercises">Exercices</button>
+          <button class="tab" data-tab="submissions">Réponses</button>
+          <button class="tab" data-tab="stats">Statistiques</button>
+        </div>
+
+        <section id="tab-students" class="tab-pane active">
+          <div class="panel">
+            <div class="panel-title split"><span><i class="fa-solid fa-users"></i> Liste des élèves</span><button id="addStudentBtn" class="secondary small">Ajouter</button></div>
+            <form id="studentCreateForm" class="inline-form hidden">
+              <input id="newStudentName" placeholder="Nom élève">
+              <input id="newStudentClass" placeholder="Classe">
+              <select id="newStudentLevel"><option>2AC</option><option>3AC</option></select>
+              <button class="primary small" type="submit">Enregistrer</button>
+            </form>
+            <div class="filters">
+              <input id="filterClass" placeholder="Filtrer classe">
+              <select id="filterLevel"><option value="">Tous niveaux</option><option>2AC</option><option>3AC</option></select>
+              <input id="filterMinScore" type="number" min="0" max="10" placeholder="Score min">
+              <input id="filterMaxScore" type="number" min="0" max="10" placeholder="Score max">
+              <button id="applyStudentFilters" class="ghost small">Filtrer</button>
+            </div>
+            <div class="table-wrap"><table id="studentsTable"></table></div>
+          </div>
+        </section>
+
+        <section id="tab-classes" class="tab-pane">
+          <div class="panel">
+            <div class="panel-title"><i class="fa-solid fa-school"></i> Créer une classe</div>
+            <form id="classForm" class="inline-form">
+              <input id="className" required placeholder="Ex : 2AC-1">
+              <select id="classLevel"><option>2AC</option><option>3AC</option></select>
+              <button class="primary small" type="submit">Créer</button>
+            </form>
+            <div class="table-wrap"><table id="classesTable"></table></div>
+          </div>
+        </section>
+
+        <section id="tab-exercises" class="tab-pane">
+          <div class="panel">
+            <div class="panel-title"><i class="fa-solid fa-square-plus"></i> Créer / affecter un exercice</div>
+            <form id="exerciseForm" class="stack">
+              <div class="form-row">
+                <label>Titre<input id="exerciseFormTitle" required></label>
+                <label>Niveau<select id="exerciseFormLevel"><option>2AC</option><option>3AC</option></select></label>
+              </div>
+              <label>Description<textarea id="exerciseFormDescription" required rows="3"></textarea></label>
+              <label>Indice<textarea id="exerciseFormHint" rows="2"></textarea></label>
+              <label>Solution<textarea id="exerciseFormSolution" required rows="4"></textarea></label>
+              <div class="form-row">
+                <label>Affecter à
+                  <select id="assignType"><option value="all">Tous les élèves</option><option value="class">Une classe</option><option value="student">Un seul élève</option></select>
+                </label>
+                <label>Valeur affectation<input id="assignValue" placeholder="Classe ou ID élève"></label>
+              </div>
+              <div class="toolbar left">
+                <button class="primary" type="submit">Créer exercice</button>
+                <button id="generateTeacherExercise" class="secondary" type="button"><i class="fa-solid fa-robot"></i> Générer avec IA</button>
+              </div>
+            </form>
+            <div class="table-wrap"><table id="exercisesTable"></table></div>
+          </div>
+        </section>
+
+        <section id="tab-submissions" class="tab-pane">
+          <div class="panel">
+            <div class="panel-title"><i class="fa-solid fa-inbox"></i> Réponses des élèves</div>
+            <div class="filters">
+              <input id="submissionClass" placeholder="Classe">
+              <select id="submissionLevel"><option value="">Tous niveaux</option><option>2AC</option><option>3AC</option></select>
+              <input id="submissionDate" type="date">
+              <input id="submissionMin" type="number" min="0" max="10" placeholder="Score min">
+              <input id="submissionMax" type="number" min="0" max="10" placeholder="Score max">
+              <button id="applySubmissionFilters" class="ghost small">Filtrer</button>
+            </div>
+            <div id="submissionsList" class="submission-list"></div>
+          </div>
+        </section>
+
+        <section id="tab-stats" class="tab-pane">
+          <div class="two-cols">
+            <section class="panel"><div class="panel-title"><i class="fa-solid fa-trophy"></i> Meilleurs élèves</div><div id="bestStudents" class="rank-list"></div></section>
+            <section class="panel"><div class="panel-title"><i class="fa-solid fa-triangle-exclamation"></i> Élèves en difficulté</div><div id="weakStudents" class="rank-list"></div></section>
+          </div>
+          <section class="panel"><div class="panel-title"><i class="fa-solid fa-chart-column"></i> Statistiques par classe</div><div class="table-wrap"><table id="classStatsTable"></table></div></section>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="solutionDialog" class="modal">
+    <form method="dialog">
+      <div class="modal-head"><h3><i class="fa-solid fa-lightbulb"></i> Solution</h3><button class="icon-btn">×</button></div>
+      <pre id="solutionContent"></pre>
+    </form>
+  </dialog>
+
+  <dialog id="manualCorrectionDialog" class="modal">
+    <form id="manualCorrectionForm">
+      <div class="modal-head"><h3><i class="fa-solid fa-pen-to-square"></i> Correction manuelle</h3><button type="button" class="icon-btn" id="closeManualCorrection">×</button></div>
+      <input type="hidden" id="manualSubmissionId">
+      <label>Score /10<input id="manualScore" type="number" min="0" max="10" step="0.5" required></label>
+      <label>Commentaire<textarea id="manualComment" rows="4"></textarea></label>
+      <button class="primary" type="submit">Enregistrer correction</button>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
