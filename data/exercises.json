@@ -1,0 +1,93 @@
+[
+  {
+    "id": "seed-2ac-carre",
+    "title": "Carré simple",
+    "level": "2AC",
+    "description": "Dessine un carré de côté 100 avec une boucle REPETE.",
+    "hint": "Un carré possède 4 côtés égaux et 4 angles droits. Utilise REPETE 4 [...].",
+    "solution": "REPETE 4 [AVANCE 100 DROITE 90]",
+    "createdBy": "system",
+    "assignedTo": {
+      "type": "all"
+    },
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "seed-2ac-rectangle",
+    "title": "Rectangle",
+    "level": "2AC",
+    "description": "Dessine un rectangle de longueur 120 et largeur 70.",
+    "hint": "Un rectangle alterne deux longueurs et deux largeurs.",
+    "solution": "REPETE 2 [AVANCE 120 DROITE 90 AVANCE 70 DROITE 90]",
+    "createdBy": "system",
+    "assignedTo": {
+      "type": "all"
+    },
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "seed-2ac-hexagone",
+    "title": "Hexagone coloré",
+    "level": "2AC",
+    "description": "Dessine un hexagone régulier en bleu avec des côtés de 60.",
+    "hint": "Pour un hexagone, l’angle extérieur est 60 degrés.",
+    "solution": "COULEURCRAYON bleu\nREPETE 6 [AVANCE 60 DROITE 60]",
+    "createdBy": "system",
+    "assignedTo": {
+      "type": "all"
+    },
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "seed-3ac-rosace",
+    "title": "Rosace",
+    "level": "3AC",
+    "description": "Dessine une rosace composée de 12 carrés tournés autour du centre.",
+    "hint": "Répète 12 fois un carré, puis tourne de 30 degrés.",
+    "solution": "COULEURCRAYON violet\nREPETE 12 [REPETE 4 [AVANCE 70 DROITE 90] DROITE 30]",
+    "createdBy": "system",
+    "assignedTo": {
+      "type": "all"
+    },
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "seed-3ac-flocon",
+    "title": "Flocon simple",
+    "level": "3AC",
+    "description": "Dessine un flocon simple avec 6 branches identiques.",
+    "hint": "Une branche peut avancer puis revenir, ensuite tourne de 60 degrés.",
+    "solution": "COULEURCRAYON cyan\nREPETE 6 [AVANCE 90 RECULE 90 DROITE 60]",
+    "createdBy": "system",
+    "assignedTo": {
+      "type": "all"
+    },
+    "createdAt": "2026-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "b7c486df-4e31-4164-a431-8ecaa41a2796",
+    "level": "2AC",
+    "title": "MAISON",
+    "description": "FAIRE LA MAISON",
+    "hint": "DES  CARREE",
+    "solution": "JE SS PAS",
+    "assignedTo": {
+      "type": "all"
+    },
+    "createdBy": "teacher",
+    "createdAt": "2026-06-22T22:16:00.396Z"
+  },
+  {
+    "id": "28478e46-9a85-4857-ad4b-06b2a16d39ce",
+    "level": "2AC",
+    "title": "Création d'un carré coloré avec rotation",
+    "description": "Écrire un programme XLOGO qui dessine un carré rouge de côté 100, puis le fait tourner de 45 degrés autour de son centre. Utiliser les commandes de base (av, td, tg, repete) et les couleurs.",
+    "hint": "Commence par dessiner le carré avec une boucle 'repete 4 [av 100 td 90]'. Ensuite, utilise la commande 'repcercle' pour tourner autour du centre du carré (qui est aussi son point de départ). N'oublie pas de définir la couleur rouge avec 'coul 15' avant de dessiner.",
+    "solution": "coul 15\nrepete 4 [av 100 td 90]\ntg 45\nrepete 4 [av 100 td 90]",
+    "assignedTo": {
+      "type": "all"
+    },
+    "createdBy": "teacher",
+    "createdAt": "2026-06-22T22:17:10.600Z"
+  }
+]

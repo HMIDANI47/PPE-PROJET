@@ -1,0 +1,61 @@
+[
+  {
+    "id": "cf5bafa3-eb47-4943-9cec-c4868786718c",
+    "studentId": "091dc503-dceb-47a7-b41a-b41a12a5f90a",
+    "answers": {
+      "m1": {
+        "feeling": "curious",
+        "style": "visuel",
+        "dejasSait": "",
+        "veutApprendre": ""
+      },
+      "m2": {
+        "concept": "DROITE_GAUCHE",
+        "conceptAutre": "",
+        "expA": {
+          "prompt": "",
+          "reponse": "OUI"
+        },
+        "expB": {
+          "prompt": "",
+          "reponse": "OUIII"
+        },
+        "expC": {
+          "prompt": "",
+          "reponse": "OUI"
+        },
+        "meilleure": "NOTHING ",
+        "adapted": "oui",
+        "retiens": "OUIII"
+      },
+      "m3": {
+        "level": "createur",
+        "projet": "APPRENDERE ",
+        "prompts": "DONNE MOI UNE PRESENTATION ",
+        "aideIA": "A DEVELO¨PPER ",
+        "moiFait": "CREER ",
+        "creation": "repete 5 "
+      },
+      "m4": {
+        "engage": {
+          "verifie": true,
+          "protege": true,
+          "cite": true
+        },
+        "signature": "hanae ",
+        "date": "2026-06-26",
+        "engagement": "a partir de ce jours je veux verifer est ce quil i ya un erreur "
+      },
+      "m5": {
+        "global": "2",
+        "decouverte": "k,cwjnsqc",
+        "prochainDefi": ",, sc snc",
+        "teacherComment": "",
+        "teacherNote": "b",
+        "teacherSign": "s,cjsqbvc"
+      }
+    },
+    "createdAt": "2026-06-22T22:05:06.639Z",
+    "updatedAt": "2026-06-22T22:18:52.131Z"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "5400dd4f-3fcd-4c4f-85ac-f571787e8b31",
+    "studentId": "091dc503-dceb-47a7-b41a-b41a12a5f90a",
+    "level": "2AC",
+    "exercise": {
+      "title": "MAISON",
+      "description": "FAIRE LA MAISON",
+      "solution": "JE SS PAS"
+    },
+    "studentCode": "\n\n",
+    "score": 0,
+    "comment": "Le code élève est vide ou hors sujet.\nVeuillez écrire un programme XLOGO complet pour dessiner une maison en utilisant des instructions comme 'av 100', 'td 90', 're 100', etc. Pensez à utiliser des répétitions ou des sous-programmes pour structurer votre code.",
+    "manualScore": null,
+    "manualComment": "",
+    "createdAt": "2026-06-22T22:19:22.056Z"
+  },
+  {
+    "id": "52d43ccb-f1e1-4bef-afa9-28f79660f7d5",
+    "studentId": "091dc503-dceb-47a7-b41a-b41a12a5f90a",
+    "level": "2AC",
+    "exercise": {
+      "title": "ÉTOILE À 5 BRANCHES",
+      "description": "Dessine une étoile à 5 branches régulière avec LOGO. L'étoile doit avoir un rayon de 60 et être centrée sur le canvas. Utilise uniquement les commandes du niveau 2AC (AVANCE, DROITE, GAUCHE, REPETE, COULEURCRAYON).",
+      "solution": "REPETE 5 [AVANCE 60 DROITE 144]"
+    },
+    "studentCode": "",
+    "score": 0,
+    "comment": "Le code élève est vide ou hors sujet.\nRelis attentivement l'énoncé et la solution proposée. Utilise la commande REPETE 5 avec les instructions AVANCE 60 et DROITE 144 pour dessiner l'étoile.",
+    "manualScore": null,
+    "manualComment": "",
+    "createdAt": "2026-06-22T22:19:40.344Z"
+  },
+  {
+    "id": "11acaa1c-5470-4fec-87f4-e5528ccec611",
+    "studentId": "091dc503-dceb-47a7-b41a-b41a12a5f90a",
+    "level": "2AC",
+    "exercise": {
+      "title": "LOSANGE MAGIQUE",
+      "description": "HASNAE doit dessiner un losange centré sur l'écran avec des côtés de longueur 80. Le losange doit être orienté avec un angle de 45° par rapport à l'horizontale. Utilise uniquement les commandes XLOGO disponibles en 2AC. Le losange doit être tracé en bleu avec un crayon de taille normale.",
+      "solution": "COULEURCRAYON [0 0 255]\nREPETE 4 [AVANCE 80 DROITE 90]\n"
+    },
+    "studentCode": "REPETE 5 [AVANCE 60 DROITE 144]",
+    "score": 1,
+    "comment": "Le code ne dessine pas un losange mais un pentagone régulier (5 côtés de 60 unités avec des angles de 144°).\nPour corriger, utilise REPETE 4 avec AVANCE 80 et DROITE 90, puis ajoute COULEURCRAYON [0 0 255] avant le tracé. Pour un losange à 45°, tu peux aussi utiliser REPETE 4 [AVANCE 80 DROITE 45 DROITE 45] ou ajuster l'orientation après le tracé.",
+    "manualScore": null,
+    "manualComment": "",
+    "createdAt": "2026-06-22T22:20:45.608Z"
+  },
+  {
+    "id": "72c09020-f9ae-4bf4-a6c4-67af92993da2",
+    "studentId": "091dc503-dceb-47a7-b41a-b41a12a5f90a",
+    "level": "2AC",
+    "exercise": {
+      "title": "HEXAGONE COLORÉ",
+      "description": "Dessine un hexagone régulier de côté 80 pixels avec une couleur de crayon rouge. Utilise la commande REPETE pour tracer les 6 côtés. Place le crayon au centre avant de commencer (BAISSECRAYON).",
+      "solution": "BAISSECRAYON COULEURCRAYON [255 0 0] REPETE 6 [AVANCE 80 DROITE 60]"
+    },
+    "studentCode": "BAISSECRAYON COULEURCRAYON [255 0 0] REPETE 6 [AVANCE 80 DROITE 60]",
+    "score": 10,
+    "comment": "Code parfait ! Toutes les instructions sont correctes et bien placées. L'hexagone sera dessiné comme demandé avec un crayon rouge.\nAucune amélioration nécessaire.",
+    "manualScore": null,
+    "manualComment": "",
+    "createdAt": "2026-06-22T22:22:11.839Z"
+  },
+  {
+    "id": "ff3635ce-48e3-4e52-91fd-2346012825cb",
+    "studentId": "091dc503-dceb-47a7-b41a-b41a12a5f90a",
+    "level": "2AC",
+    "exercise": {
+      "title": "HEXAGONE COLORÉ",
+      "description": "Dessine un hexagone régulier de côté 80 pixels avec une couleur de crayon rouge. Utilise la commande REPETE pour tracer les 6 côtés. Place le crayon au centre avant de commencer (BAISSECRAYON).",
+      "solution": "BAISSECRAYON COULEURCRAYON [255 0 0] REPETE 6 [AVANCE 80 DROITE 60]"
+    },
+    "studentCode": "BAISSECRAYON COULEURCRAYON [255 0 0] REPETE 6 [AVANCE 80 DROITE 60]",
+    "score": 10,
+    "comment": "Code parfait, toutes les instructions sont correctes et bien placées. L'hexagone est tracé comme demandé avec la bonne couleur et la bonne utilisation de REPETE.\nAucune amélioration nécessaire, le code est optimal.",
+    "manualScore": null,
+    "manualComment": "",
+    "createdAt": "2026-06-22T22:22:12.766Z"
+  },
+  {
+    "id": "7733e8c8-dffe-47de-9b30-3caefd08ccf5",
+    "studentId": "091dc503-dceb-47a7-b41a-b41a12a5f90a",
+    "level": "2AC",
+    "exercise": {
+      "title": "HEXAGONE COLORÉ",
+      "description": "Dessine un hexagone régulier de côté 80 pixels avec une couleur de crayon rouge. Utilise la commande REPETE pour tracer les 6 côtés. Place le crayon au centre avant de commencer (BAISSECRAYON).",
+      "solution": "BAISSECRAYON COULEURCRAYON [255 0 0] REPETE 6 [AVANCE 80 DROITE 60]"
+    },
+    "studentCode": "BAISSECRAYON COULEURCRAYON [255 0 0] REPETE 6 [AVANCE 80 DROITE 60]",
+    "score": 10,
+    "comment": "Code parfait, exactement comme la solution attendue ! L'hexagone est correctement tracé avec la bonne couleur et la bonne utilisation de REPETE.\nAucune amélioration nécessaire, le code est optimal.",
+    "manualScore": null,
+    "manualComment": "",
+    "createdAt": "2026-06-22T22:22:13.777Z"
+  },
+  {
+    "id": "f691aa58-cb72-43d2-99c8-6d16adc3e304",
+    "studentId": "091dc503-dceb-47a7-b41a-b41a12a5f90a",
+    "level": "2AC",
+    "exercise": {
+      "title": "TRIANGLE ÉQUILATÉRAL COLORÉ",
+      "description": "Dessine un triangle équilatéral de côté 80 pixels en utilisant la commande REPETE. Le triangle doit être rempli de couleur rouge (utilise COULEURCRAYON avec le code 1). Le point de départ est en bas à gauche de l'écran (coordonnées approximatives : x=50, y=250).",
+      "solution": "BAISSECRAYON\nCOULEURCRAYON 1\nREPETE 3 [AVANCE 80 DROITE 120]\nLEVECRAYON"
+    },
+    "studentCode": "BAISSECRAYON\nCOULEURCRAYON 1\nREPETE 3 [AVANCE 80 DROITE 120]\nLEVECRAYON",
+    "score": 10,
+    "comment": "Code parfait, exactement conforme à la solution attendue. Le triangle équilatéral de côté 80 pixels est correctement dessiné en rouge, avec les commandes BAISSECRAYON et LEVECRAYON bien placées.\nAucune amélioration nécessaire.",
+    "manualScore": null,
+    "manualComment": "",
+    "createdAt": "2026-06-22T22:22:55.598Z"
+  },
+  {
+    "id": "582164c4-ade0-4288-9789-43047fc2b8a7",
+    "studentId": "091dc503-dceb-47a7-b41a-b41a12a5f90a",
+    "level": "2AC",
+    "exercise": {
+      "title": "Création d'un carré coloré avec rotation",
+      "description": "Écrire un programme XLOGO qui dessine un carré rouge de côté 100, puis le fait tourner de 45 degrés autour de son centre. Utiliser les commandes de base (av, td, tg, repete) et les couleurs.",
+      "solution": "coul 15\nrepete 4 [av 100 td 90]\ntg 45\nrepete 4 [av 100 td 90]"
+    },
+    "studentCode": "coul 15\nrepete 4 [av 100 td 90]\ntg 45\nrepete 4 [av 100 td 90]",
+    "score": 10,
+    "comment": "Le code est parfaitement correct et respecte toutes les consignes. Le carré rouge est dessiné avec la bonne taille et la rotation de 45 degrés est bien appliquée.\nAucune amélioration nécessaire, le code est optimal.",
+    "manualScore": null,
+    "manualComment": "",
+    "createdAt": "2026-06-22T22:23:54.152Z"
+  },
+  {
+    "id": "aa7476b8-0e69-4cfe-977d-d211fe691da9",
+    "studentId": "091dc503-dceb-47a7-b41a-b41a12a5f90a",
+    "level": "2AC",
+    "exercise": {
+      "title": "Hexagone coloré",
+      "description": "Dessine un hexagone régulier en bleu avec des côtés de 60.",
+      "solution": "COULEURCRAYON bleu\nREPETE 6 [AVANCE 60 DROITE 60]"
+    },
+    "studentCode": "COULEURCRAYON bleu\nREPETE 6 [AVANCE 60 DROITE 60]",
+    "score": 10,
+    "comment": "Le code est parfait et correspond exactement à la solution attendue. L'hexagone régulier est correctement dessiné avec des côtés de 60 unités et une couleur bleue.\nAucune amélioration nécessaire, le code est optimal.",
+    "manualScore": null,
+    "manualComment": "",
+    "createdAt": "2026-06-22T22:24:46.841Z"
+  }
+]

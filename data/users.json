@@ -1,0 +1,26 @@
+[
+  {
+    "id": "3039df06-d639-4d0b-adc7-41c45cc8e94c",
+    "name": "Test Eleve",
+    "className": "2AC-1",
+    "level": "2AC",
+    "createdAt": "2026-06-21T21:10:12.371Z",
+    "lastSeenAt": "2026-06-21T21:10:12.371Z"
+  },
+  {
+    "id": "7faf365a-4de4-4f9c-a375-be88907e5203",
+    "name": "TestEleve",
+    "className": "2AC-1",
+    "level": "2AC",
+    "createdAt": "2026-06-22T19:20:51.220Z",
+    "lastSeenAt": "2026-06-22T19:20:51.220Z"
+  },
+  {
+    "id": "e47e7212-6fa9-46dd-bfe0-30159a8f33e8",
+    "name": "fatima zahra sadiki",
+    "className": "2ac-1",
+    "level": "3AC",
+    "createdAt": "2026-06-23T00:46:42.080Z",
+    "lastSeenAt": "2026-06-23T00:46:42.080Z"
+  }
+]
